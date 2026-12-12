@@ -1,0 +1,39 @@
+{
+  "$schema": "https://rasa-os.github.io/schema/rasa.schema.v1.json",
+  "contract_version": "1.4.0",
+  "name": "rasa.recipe.rasaos",
+  "version": "0.1.0",
+  "kind": "recipe",
+  "nature": "code",
+  "aliases": [
+    "recipe-rasaos",
+    "rasaos"
+  ],
+  "description": "RasaOS · Recipe · RasaOS. The base RasaOS vertical: the kernel container with the RasaOS shell frontend, the generic tenant (rasa.tenant.base) set up at /rasa/app for immediate use, the tenant brain and universal brain layer, and the everyday modules (tasks, notes, files). Every part is pinned. recipe.json carries the parts, the project template, the install form and the post-install checks (kernel R24 format).",
+  "source": {
+    "repo": "https://github.com/RasaOS/recipe-rasaos",
+    "branch": "main"
+  },
+  "tier": "Free",
+  "capabilities": [
+    "vertical.rasaos"
+  ],
+  "permissions": [],
+  "requires": {
+    "elements": [
+      { "name": "rasa.frontend.rasaos", "tag": "v0.8.15" },
+      { "name": "rasa.domain.code", "tag": "v0.60.1" },
+      { "name": "rasa.domain.canvas", "tag": "v0.11.0" },
+      { "name": "rasa.tenant.base", "tag": "v0.1.0" },
+      { "name": "rasa.tenant.core", "tag": "v1.4.1" },
+      { "name": "rasa.module.tasks", "tag": "v1.0.0" },
+      { "name": "rasa.module.notes", "tag": "v0.2.0" },
+      { "name": "rasa.module.files", "tag": "v0.1.0" },
+      { "name": "rasa.core", "commit": "228275d240f0cac09e5a9da7606edba3d7ff27a7" }
+    ]
+  },
+  "rasa": {
+    "role": "vertical-recipe",
+    "note": "Kernel R24 recipe: requires.elements is the pinned part list; recipe.json beside rasa.json holds the rest. The canon doc 09 recipe shape (signed JSON in content/, version ranges, kernel/frontend image blocks) differs; the reconciliation is canon triage SA-039. project.template names the tenant Element whose tree becomes /rasa/app; the kernel validates project but does not act on it yet (R1). rasa.core is pinned by commit until core v0.6.0 is tagged."
+  }
+}

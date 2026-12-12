@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "title": "RasaOS",
+  "description": "The base RasaOS vertical: the RasaOS shell, a ready tenant at /rasa/app, and the everyday modules (tasks, notes, files).",
+  "publisher": "RasaOS",
+  "parts": {
+    "vertical": "rasa.frontend.rasaos",
+    "modules": [
+      "rasa.module.tasks",
+      "rasa.module.notes",
+      "rasa.module.files"
+    ]
+  },
+  "project": {
+    "template": "rasa.tenant.base",
+    "name_default": "rasaos",
+    "git": true,
+    "root": "/rasa/app"
+  },
+  "settings": [
+    { "key": "tenant_name", "label": "Name of your tenant (the project at /rasa/app)", "kind": "text", "default": "rasaos", "required": true },
+    { "key": "files_index_home", "label": "Let the files module index this machine's home folder after setup", "kind": "bool", "default": false }
+  ],
+  "checks": [
+    { "id": "kernel-health", "kind": "http", "expect": "/v1/health", "words": "the kernel answers" },
+    { "id": "tenant-present", "kind": "file", "expect": "/rasa/app/rasa.json", "words": "the tenant is at /rasa/app" },
+    { "id": "brain-installed", "kind": "file", "expect": "/rasa/app/.rasa/rasa.lock.json", "words": "the tenant brain is installed (bin/setup ran)" }
+  ],
+  "uninstall": {
+    "keep": [
+      "/rasa/app"
+    ]
+  }
+}
