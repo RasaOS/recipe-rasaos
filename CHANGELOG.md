@@ -1,5 +1,9 @@
 # Changelog — recipe-rasaos
 
+## 0.1.1 — 2026-12-12
+
+- Pins moved to released tags: `rasa.core` v0.6.0, `rasa.tenant.core` v1.5.0, `rasa.tenant.base` v0.1.1. The kernel's `recipe.Parse` accepts it.
+
 ## 0.1.0 — 2026-12-12
 
 First release: the base RasaOS vertical.

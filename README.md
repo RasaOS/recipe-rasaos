@@ -1,6 +1,6 @@
 # recipe-rasaos
 
-**Version:** 0.1.0 · `rasa.recipe.rasaos` · public
+**Version:** 0.1.1 · `rasa.recipe.rasaos` · public
 
 The **base RasaOS vertical**. Installing it into a kernel container gives you
 the RasaOS shell, a ready tenant at `/rasa/app`, and the everyday modules.
@@ -10,10 +10,10 @@ Every part is pinned.
 |---|---|---|
 | Vertical (frontend) | `rasa.frontend.rasaos` | v0.8.15 |
 | Its domains | `rasa.domain.code`, `rasa.domain.canvas` | v0.60.1, v0.11.0 |
-| **Tenant (project template)** | `rasa.tenant.base` → `/rasa/app` | v0.1.0 |
-| Tenant brain | `rasa.tenant.core` | v1.4.1 |
+| **Tenant (project template)** | `rasa.tenant.base` → `/rasa/app` | v0.1.1 |
+| Tenant brain | `rasa.tenant.core` | v1.5.0 |
 | Modules | `rasa.module.tasks`, `rasa.module.notes`, `rasa.module.files` | v1.0.0, v0.2.0, v0.1.0 |
-| Brain layer | `rasa.core` | `228275d` (→ v0.6.0 once tagged) |
+| Brain layer | `rasa.core` | v0.6.0 |
 
 ## Files
 
@@ -32,7 +32,7 @@ the project. The kernel validates `project` but does not act on it yet (R1).
 Until it does, do it by hand inside the container:
 
 ```sh
-git clone --depth 1 --branch v0.1.0 https://github.com/RasaOS/tenant-base /rasa/app
+git clone --depth 1 --branch v0.1.1 https://github.com/RasaOS/tenant-base /rasa/app
 cd /rasa/app && rm -rf .git && git init -q && bin/setup
 ```
 
